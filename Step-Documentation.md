@@ -14,9 +14,9 @@ Sets the browser location to the provided url.
 When I am at "<url>"
 ```
 
-| variable | description       | example                |
-|----------|-------------------|------------------------|
-| url      | A well-formed url | http://localhost:8080/ |
+| variable | description       | example                  |
+|----------|-------------------|--------------------------|
+| url      | A well-formed url | `http://localhost:8080/` |
 
 ### Checking browser location
 
@@ -30,9 +30,9 @@ Checks if the browser location is at the provided url.
 Then I should be at "<url>"
 ```
 
-| variable | description       | example                     |
-|----------|-------------------|-----------------------------|
-| url      | A well-formed url | http://localhost:8080/login |
+| variable | description       | example                       |
+|----------|-------------------|-------------------------------|
+| url      | A well-formed url | `http://localhost:8080/login` |
 
 ### Following links
 
@@ -46,9 +46,9 @@ Clicks a link based on it's anchor text.
 When I click the "<anchorText>" link
 ```
 
-| variable   | description       | example                     |
-|------------|-------------------|-----------------------------|
-| anchorText | The anchor text   | About us                    |
+| variable   | description       | example                       |
+|------------|-------------------|-------------------------------|
+| anchorText | The anchor text   | `About us`                    |
 
 **Target HTML**
 ```html
@@ -61,7 +61,7 @@ When I click the "<anchorText>" link
 
 **Type:** `Automation`
 
-Click any element given it's css or xpath selector.
+Click any element given it's CSS or XPath selector.
 
 ```gherkin
 When I click the "<selector>"
@@ -114,17 +114,14 @@ When I enter "<value>" into the "<descriptor>" field
 
 | variable   | description          | examples                                          |
 |------------|----------------------|---------------------------------------------------|
-| value      | The input selector   | Bob                                               |
+| value      | The input selector   | `Bob`                                             |
 | descriptor | The input descriptor | `[name='first_name']`, `first_name`, `First name` |
 
 **Target HTML**
 ```html
 <label>
   First name
-  <input
-    name="first_name"
-    type="text"
-  >
+  <input name="first_name" type="text">
 </label>
 ```
 
@@ -152,18 +149,11 @@ Then "email" is required
 ```html
 <label>
   Email
-  <input
-    name="email"
-    type="email"
-    required
-  >
+  <input name="email" type="email" required>
 </label>
 <label>
   Description
-  <input
-    name="description"
-    type="text"
-  >
+  <input name="description" type="text" >
 </label>
 ```
 
@@ -185,7 +175,7 @@ Then "<descriptor>" should (not) have the value(s): "<values>"
 | values     | A comma separated list of values | `Red, Yellow, Blue`                   |
 
 ```gherkin```
-Then "colors" should have the values: "Red, Yellow, Blue`
+Then "colors" should have the values: "Red, Yellow, Blue"
  And "colors" should not have the value: "Transparent"
 ```
 
@@ -193,31 +183,10 @@ Then "colors" should have the values: "Red, Yellow, Blue`
 ```html
 <label>
   Colors
-  <select
-    name="colors"
-  >
-    <option
-      value=""
-      selected
-      disabled
-    >
-      Select a color
-    </option>
-    <option
-      value="red"
-    >
-      Red
-    </option>
-    <option
-      value="yellow"
-    >
-      Yellow
-    </option>
-    <option
-      value="blue"
-    >
-      Blue
-    </option>
+  <select name="colors">
+    <option value="red">Red</option>
+    <option value="yellow">Yellow</option>
+    <option value="blue">Blue</option>
   </select>
 </label>
 ```
