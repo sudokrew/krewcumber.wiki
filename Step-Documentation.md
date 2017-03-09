@@ -185,7 +185,7 @@ Then "email" is required
 
 **Type:** `Assertion`
 
-Checks whether a field is or is not required.
+Checks whether a dropdown contains specific values or not.
 
 **Step**
 ```gherkin```
