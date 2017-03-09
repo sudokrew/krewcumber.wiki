@@ -181,7 +181,7 @@ Then "email" is required
 ```
 
 
-### Checking if a field is required
+### Checking a dropdown's contained values
 
 **Type:** `Assertion`
 
