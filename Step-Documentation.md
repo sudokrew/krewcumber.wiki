@@ -96,17 +96,40 @@ When I submit the form
 
 ### Text inputs
 
-### Set text input
-
-**Type:** `Automation`
-
-Will set an input field's value. 
-
 The `descriptor` priority is as follows:
 
 1. CSS or XPath selector
 2. Name attribute value
 3. Surrounding `<label>` text
+
+#### Check text input value
+
+**Type:** `Assertion`
+
+Will check if the input field's current value is the expected value.
+
+```gherkin
+Then The "<descriptor>" input should be "<value>"
+```
+
+| variable   | description          | examples                                          |
+|------------|----------------------|---------------------------------------------------|
+| descriptor | The input descriptor | `[name='first_name']`, `first_name`, `First name` |
+| value      | The input selector   | `Bob`                                             |
+
+**Target HTML**
+```html
+<label>
+  First name
+  <input name="first_name" type="text" value="Bob">
+</label>
+```
+
+#### Set text input
+
+**Type:** `Automation`
+
+Will set an input field's value. 
 
 ```gherkin
 When I enter "<value>" into the "<descriptor>" field
