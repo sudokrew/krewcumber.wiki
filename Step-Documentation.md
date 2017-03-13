@@ -109,7 +109,7 @@ The `descriptor` priority is as follows:
 Will check if the input field's current value is the expected value.
 
 ```gherkin
-Then The "<descriptor>" input should be "<value>"
+Then the "<descriptor>" input should be "<value>"
 ```
 
 | variable   | description          | examples                                          |
@@ -156,7 +156,7 @@ Checks whether a field is or is not required.
 
 **Step**
 ```gherkin```
-Then "<descriptor>" is (not) required
+Then the "<descriptor>" field is (not) required
 ```
 
 | variable   | description          | examples                           |
@@ -164,8 +164,8 @@ Then "<descriptor>" is (not) required
 | descriptor | The input descriptor | `name=['email']`, `email`, `Email` |
 
 ```gherkin```
-Then "email" is required
- And "description" is not required
+Then the "email" field is required
+ And the "description" field is not required
 ```
 
 **Target HTML**
