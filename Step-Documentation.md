@@ -181,15 +181,15 @@ Then the "email" field is required
 ```
 
 
-### Checking a dropdown's contained values
+### Checking select options
 
 **Type:** `Assertion`
 
-Checks whether a dropdown contains specific values or not.
+Checks whether a dropdown or multiselect contains specific values or not.
 
 **Step**
-```gherkin```
-Then "<descriptor>" should (not) have the value(s): "<values>"
+```gherkin
+Then the "<descriptor>" (dropdown|multiselect) should (not) have the option(s): "<values>"
 ```
 
 | variable   | description                      | examples                              |
@@ -197,16 +197,16 @@ Then "<descriptor>" should (not) have the value(s): "<values>"
 | descriptor | The input descriptor             | `name=['colors']`, `colors`, `Colors` |
 | values     | A comma separated list of values | `Red, Yellow, Blue`                   |
 
-```gherkin```
-Then "colors" should have the values: "Red, Yellow, Blue"
- And "colors" should not have the value: "Transparent"
+```gherkin
+Then the "color" dropdown should contain the options: "Red, Yellow, Blue"
+ And the "color" dropdown should not contain the option: "Black"
 ```
 
 **Target HTML**
 ```html
 <label>
-  Colors
-  <select name="colors">
+  Color
+  <select name="color">
     <option value="red">Red</option>
     <option value="yellow">Yellow</option>
     <option value="blue">Blue</option>
