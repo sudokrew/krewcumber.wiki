@@ -213,3 +213,68 @@ Then the "color" dropdown should contain the options: "Red, Yellow, Blue"
   </select>
 </label>
 ```
+
+### Asserting the selected select option
+
+**Type:** `Assertion`
+
+Checks whether a dropdown has a value selected.
+
+**Step**
+```gherkin
+Then the "<descriptor>" dropdown should (not) have the "<value>" option selected
+```
+
+| variable   | description          | examples                              |
+|------------|----------------------|---------------------------------------|
+| descriptor | The input descriptor | `name=['colors']`, `colors`, `Colors` |
+| value      | The asserted value   | `Red`                                 |
+
+```gherkin
+Then the "Color" dropdown should have the "Red" option selected
+ And the "Color" dropdown should not have the "Select color" option selected
+```
+
+**Target HTML**
+```html
+<label>
+  Color
+  <select name="color">
+    <option value="red" selected>Red</option>
+    <option value="yellow">Yellow</option>
+    <option value="blue">Blue</option>
+  </select>
+</label>
+```
+### Asserting the selected multiselect options
+
+**Type:** `Assertion`
+
+Checks whether a multiselect has certain values selected.
+
+**Step**
+```gherkin
+Then the "<descriptor>" multiselect should (not) have the "<value>" option(s) selected
+```
+
+| variable   | description                      | examples                              |
+|------------|----------------------------------|---------------------------------------|
+| descriptor | The input descriptor             | `name=['colors']`, `colors`, `Colors` |
+| values     | A comma separated list of values | `Red, Yellow, Blue`                   |
+
+```gherkin
+Then the "Color" dropdown should have the "Red, Yellow" options selected
+ And the "Color" dropdown should not have the "Blue" option selected
+```
+
+**Target HTML**
+```html
+<label>
+  Color
+  <select multiple name="color">
+    <option value="red" selected>Red</option>
+    <option value="yellow" selected>Yellow</option>
+    <option value="blue">Blue</option>
+  </select>
+</label>
+```
